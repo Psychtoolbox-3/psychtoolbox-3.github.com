@@ -80,6 +80,8 @@ fullscreen windows. This is useful as workaround for some buggy Vulkan drivers.
 instead.  
 +8 = Try to keep mouse pointer hidden over the Vulkan window, typically used as  
 workaround. Linux/X11 only, so far.  
++16 = Try to work around macOS bugs: Requeue presents as needed to avoid  
+compositor timeout/idle bugs. macOS only.  
 'displayHandle' Handle defining the display server connection to use, if any, in  
 an operating system dependent manner. This is currently unused on all systems  
 except Linux with Wayland display backend, where it encodes the wl\_display  

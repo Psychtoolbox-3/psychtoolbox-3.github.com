@@ -4,7 +4,7 @@
 PsychOpenXRCore - A Psychtoolbox driver for OpenXR compatible VR/AR/MR/XR hardware.  
 This driver allows to use XR devices supported by a suitable OpenXR runtime of version 1.x.  
   
-Copyright (c) 2022-2025 Mario Kleiner.  
+Copyright (c) 2022-2026 Mario Kleiner.  
 The PsychOpenXRCore driver is licensed to you under the terms of the MIT license.  
   
 For some experimental Monado specific timestamping implementation, the driver currently  

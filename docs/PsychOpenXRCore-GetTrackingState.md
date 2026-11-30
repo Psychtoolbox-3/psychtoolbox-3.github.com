@@ -84,7 +84,7 @@ was interpolated or extrapolated, given 'predictionTime'. The behaviour wrt.
 sample acquisition time, returned vs. requested time, and gaze inter- /  
 extrapolation is system dependent and may vary from device to device, runtime to  
 runtime and across operating systems. If the gaze sample time can not be  
-determined by the given system, a value of zero is returned.  
+determined by the given system, a value of [NaN](NaN) is returned.  
 'Status' = Tracking status flags:  
  0 = No gaze tracking info available.  
 +1 = Some gaze info available, but not based on measurements. Consider this not  
@@ -92,7 +92,7 @@ trustworthy at all!
 +2 = Tracked gaze position available. This is possibly subject to interpolation  
 or extrapolation.  
 'GazePose' = Position and orientation of the eye, expressing a gaze vector in  
-its usual [x,y,z,rx,ry,rz,rw] form.  
+its usual [x,y,z,rx,ry,rz,rw] form, relative to the head / HMD reference frame.  
    
 Articulated hand tracking on supported hardware:  
    
