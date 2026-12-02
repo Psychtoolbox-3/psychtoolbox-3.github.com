@@ -44,10 +44,12 @@ or greater**, then you have Psychtoolbox-3. Pick one:
 Removing Old Versions of Psychtoolbox {#removing}
 -------------------------------------------------
 
-If you have an old version of Psychtoolbox installed, the installer will
-prompt you if it should automatically delete those version from your
-file system and do so if you agree. If you want to delete the folder
-manually, apply the following procedure.
+If you have an old version of Psychtoolbox installed, the SetupPsychtoolbox()
+function will prompt you if it should automatically delete those version from
+your Matlab/Octave path and do so if you agree.
+
+If you also want to delete the folder manually from your disk drive, apply the
+following procedure.
 
 To find the Psychtoolbox installation directory, type the following in
 the Matlab command window:
