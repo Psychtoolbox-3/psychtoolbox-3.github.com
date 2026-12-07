@@ -74,11 +74,15 @@ NeuroDebian repositories. See the [System Requirements][requirements].
 
 ##### Packages
 
-**Recommended:** Psychtoolbox for Linux has been packaged by the NeuroDebian team and is
-available in the following repositories:
+**Recommended:** Psychtoolbox for Linux has been packaged by the NeuroDebian project.
 
-Usually reasonably up to date, tracks most recent official PTB beta releases -
-recommended for most "bread and butter" use cases:
+The advantage of a NeuroDebian installation is that third-party dependencies
+of Psychtoolbox are automatically installed by the package manager.
+
+It is usually reasonably up to date, tracks most recent official PTB beta releases -
+recommended for most "bread and butter" use cases.
+
+Following packages are available:
 
 - [NeuroDebian Psychtoolbox for GNU/Octave][nd-octave]
 - [NeuroDebian Psychtoolbox for Matlab][nd-matlab]
@@ -89,8 +93,14 @@ click on the links for Octave or Matlab above.
 If you installed Matlab *before* installing Psychtoolbox for Matlab from NeuroDebian,
 the installation will ask you for the location of your Matlab installation, and if
 you want it to rename some Matlab libraries to fix compatibility issues caused by
-Matlab. **Answer YES to these questions, this is crucial!** Otherwise hardware
-accelerated graphics will likely not work with Matlab later on.
+Matlab. **Answer YES to these questions if your version of Matlab is older than the
+release date of the Linux distribution, this is crucial!** Otherwise hardware
+accelerated graphics will likely not work with Matlab later on. If your Matlab is
+more recent than the Linux distribution then answering NO is probably the correct choice.
+E.g., Ubuntu 24.04-LTS was released April 2024, so Matlab R2023b would be older,
+whereas R2025b would be younger. If you are unsure, you can start with a NO answer
+and see if Psychtoolbox works. If it doesn't work, rerun the configuration script via
+``sudo dpkg-reconfigure matlab-support`` and answer YES this second time.
 
 If you installed Matlab *after* installing Psychtoolbox, *or after you have upgraded
 Matlab to a more recent version* **you must rerun this Matlab compatibility fixing
@@ -101,50 +111,44 @@ Matlab path by default. You can execute the following command from a terminal to
 a Matlab session with the standard system-wide Psychtoolbox installation added to the
 path for the duration of that session (this path is not customizable easily):
 
-    ptb3-matlab
+    `ptb3-matlab`
 
 You could then execute Matlabs `savepath` command to add it permanently if you wanted,
-or after customizing it for your special needs, or in the typical case simply call
+or after customizing it for your special needs. In the typical case simply call
 `ptb3-matlab` whenever you need to run a standard Psychtoolbox work session.
 
-At the end of a successfull NeuroDebian installation, after first launch of your Octave
-or Matlab with the new Psychtoolbox, run the script `PsychLinuxConfiguration` from within
-Matlab or Octave, and follow the interactive instructions and questions to optimize your
-Linux system for data collection.
+At the end of a successfull NeuroDebian installation, and after first launch of your
+Octave or Matlab with the new Psychtoolbox, from within Octave/Matlab, do this:
 
-**Only for basic testing and very simple use cases:**
-Debian and Ubuntu and potentially other Debian/Ubuntu based Linux distributions also
-provide Psychtoolbox directly from their repositories, but these Psychtoolbox packages
-are usually **very outdated, often years behind** versions, and they support GNU Octave
-only, no Matlab, and not certain functions like Eyelink or Datapixx:
+1. If you use the Matlab variant, run PsychLicenseHandling('Setup') for license setup.
+   This step may require entering your admin user password.
+   Skip this step for the Octave variant and go right to step 2.
 
--   [Debian archive][debianrepo] (package `octave-psychtoolbox-3`)
--   [Ubuntu archive][ubunturepo] (package [`octave-psychtoolbox-3`](apt:octave-psychtoolbox-3))
-
-
-_The packages in the main Debian and Ubuntu archives only ship with GNU Octave
-support, hence the package to install is_ **`octave-psychtoolbox-3`**.
-
-*In general using the NeuroDebian repo above is more convenient and provides more
-up to date packages for Octave and Matlab*, but the distribution packages will do
-for a quick test drive, e.g., from within a Live Linux system, booted from a USB
-flash drive, for quick compatibility testing.
-
-If you choose installation from the distribution directly, bypassing NeuroDebian,
-after package installation, run the script `PsychLinuxConfiguration` from within
-Octave once, and follow the interactive instructions and questions to optimize your
-Linux system for data collection. You may be able to do without this step for a
-quick basic test drive or maybe for pure student training without need for high
-timing precision or precise low-level control of your hardware and special equipment.
-
-The advantage of all the above methods is that third-party dependencies
-are automatically installed by the package manager.
+2. Run the script `PsychLinuxConfiguration` from within Matlab or Octave, and follow
+   the interactive instructions and questions to optimize your Linux system for
+   optimal data collection.
 
 ##### Manual download
 
 See section [Alternate Download below for how to download zip files instead.](#alternate-download)
 
 ##### After basic Linux installation - further tweaks:
+
+**Ubuntu 26.04-LTS**
+
+Psychtoolbox currently only works in native X11 desktop GUI sessions under the
+native XOrg X-Server. On Ubuntu 26.04-LTS the native Ubuntu desktop GUI and
+GNOME desktop no longer support X11, but only Wayland. You can install various
+other suitable X11 GUI's manually via terminal command line or the software app
+store. The KDE Plasma desktop X11 GUI has been extensively tested on Ubuntu 26.04.
+
+The KDE Plasma 6.6 desktop in its X11 edition can be installed on Ubuntu by installing
+the package "plasma-session-x11". Also recommended is installing the "sddm" login
+manager, to avoid bugs with window switching (broken ALT+Tab) apparently caused by
+the standard "gdm3" login manager. From a terminal both can be easily installed via
+`sudo apt install plasma-session-x11 sddm`.
+
+**Realtime optimizations**
 
 Another recommendation is to install a low-latency Linux kernel for optimized
 timing, e.g., on Ubuntu flavors and maybe also Debian flavors:
@@ -157,6 +161,8 @@ and by running the helper scripts `XOrgConfCreator` and `XOrgConfSelector`
 to automatically create and install optimized xorg.conf configuration files
 for the X-Server. This is especially useful for hybrid graphics laptops and
 multi-display setups.
+
+**EFI secure boot issues**
 
 If you have older AMD graphics cards with DCE display engines, ie. AMD Polaris,
 AMD Vega, or earlier, and want to use Psychtoolbox low-level features for extra
@@ -200,13 +206,12 @@ folders of your liking instead:
 3.  Psychtoolbox 3.0.20 and later will require a paid license key to function, except for
     a time-limited 14 days free trial period. The version will require consent to enabling
     of the software network license manager, and then is freely usable until 14 days after 
-    first use on a machine, or until 14th of April 2025 in case of machines first used
-    before start of April 2025, whatever end date comes later.
+    first use on a machine.
 
 #### Mac {#Mac}
 
 Execute step 1 and then [skip to Alternate Download below for how to download zip files instead.](#alternate-download)
-We strongly recommend use of Psychtoolbox 3.0.21 or later, not version 3.0.20.
+We strongly recommend use of Psychtoolbox 3.0.22 or later, not version 3.0.20.
 
 1.  If you intend to use multi-media functions, or if you want fast, high-quality,
     cross-platform, consistent text rendering with Matlab, you must install the 64-Bit
@@ -218,8 +223,7 @@ We strongly recommend use of Psychtoolbox 3.0.21 or later, not version 3.0.20.
 2.  Psychtoolbox 3.0.20 and later will require a paid license key to function, except for
     a time-limited 14 days free trial period. The version will require consent to enabling
     of the software network license manager, and then is freely usable until 14 days after
-    first use on a machine, or until 14th of April 2025 in case of machines first used
-    before start of April 2025, whatever end date comes later.
+    first use on a machine.
 
 Download of Psychtoolbox as a zip file {#alternate-download}
 ------------------------------------------------------------
@@ -275,11 +279,12 @@ working directory to the Psychtoolbox folder (`cd` command) and then type
 (see [SetupPsychtoolbox][docs-setup] or type `help SetupPsychtoolbox`). The
 `SetupPsychtoolbox` script will setup your local Psychtoolbox folder for use
 with Matlab or Octave. It will also allow for first time license manager setup
-on a users computer account on macOS and Windows.
+on a users computer account on macOS, and Windows, and the Linux Matlab edition.
 
 Note that as of Psychtoolbox 3.0.20 or later, you will need to purchase a
-license key for Psychtoolbox on Apple macOS and Microsoft Windows, once
-your 14 days free trial ends for a given machine.
+license key for Psychtoolbox on Apple macOS and Microsoft Windows, and on Linux
+if you use the Matlab Psychtoolbox or the NeuroDebian matlab-psychtoolbox-3
+package, once your 14 days free trial ends for a given machine.
 
 Staying Up-to-Date {#upgrading}
 -------------------------------
