@@ -74,13 +74,18 @@ NeuroDebian repositories. See the [System Requirements][requirements].
 
 ##### Packages
 
-**Recommended:** Psychtoolbox for Linux has been packaged by the NeuroDebian project.
+~~**Recommended:** Psychtoolbox for Linux has been packaged by the NeuroDebian project.~~
+
+***NOTE: Currently NeuroDebian ships BROKEN and OUTDATED PACKAGES due to mistakes
+made on their side! Please wait until a proper Psychtoolbox v3.0.22.4 is released on
+NeuroDebian. We will remove this note, once we can be reasonably sure that NeuroDebian
+has fixed their mistakes.***
 
 The advantage of a NeuroDebian installation is that third-party dependencies
 of Psychtoolbox are automatically installed by the package manager.
 
-It is usually reasonably up to date, tracks most recent official PTB beta releases -
-recommended for most "bread and butter" use cases.
+~~It is usually reasonably up to date, tracks most recent official PTB beta releases -
+recommended for most "bread and butter" use cases.~~
 
 Following packages are available:
 
